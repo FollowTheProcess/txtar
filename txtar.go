@@ -87,6 +87,24 @@ type Archive struct {
 	files   []file
 }
 
+// New returns a new [Archive], applying any number of initialisation options.
+func New(options ...Option) (*Archive, error) {
+	archive := &Archive{}
+
+	// Bubble up all the errors at once rather than forcing callers
+	// to play whack-a-mole
+	var errs error
+	for _, option := range options {
+		errs = errors.Join(errs, option(archive))
+	}
+
+	if errs != nil {
+		return nil, errs
+	}
+
+	return archive, nil
+}
+
 // Comment returns the top level archive comment.
 func (a *Archive) Comment() string {
 	if a == nil {
@@ -228,24 +246,6 @@ func (a *Archive) Files() iter.Seq2[string, string] {
 			}
 		}
 	}
-}
-
-// New returns a new [Archive], applying any number of initialisation options.
-func New(options ...Option) (*Archive, error) {
-	archive := &Archive{}
-
-	// Bubble up all the errors at once rather than forcing callers
-	// to play whack-a-mole
-	var errs error
-	for _, option := range options {
-		errs = errors.Join(errs, option(archive))
-	}
-
-	if errs != nil {
-		return nil, errs
-	}
-
-	return archive, nil
 }
 
 // Parse constructs an [Archive] from its serialised representation in text.

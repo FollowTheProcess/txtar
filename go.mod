@@ -1,6 +1,6 @@
 module go.followtheprocess.codes/txtar
 
-go 1.26.0
+go 1.27.0
 
 require (
 	go.followtheprocess.codes/test v1.4.0

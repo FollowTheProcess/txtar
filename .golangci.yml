@@ -82,6 +82,7 @@ linters:
     gosec:
       excludes:
         - G104  # Errors not checked, handled by errcheck
+        - G306  # WriteFile perms, archive is a user-facing file
 
     govet:
       enable-all: true
